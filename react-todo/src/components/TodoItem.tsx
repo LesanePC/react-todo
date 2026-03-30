@@ -61,7 +61,9 @@ export const TodoItem = ({ todo, onToggle, onDelete, onEdit }: TodoItemProps) =>
                 onChange={() => onToggle(todo.id)}
             />
             <div className="todo-content">
-                <span className={todo.completed ? 'completed' : ''}>{todo.text}</span>
+                <span className={todo.completed ? 'todo-text completed' : 'todo-text'}>
+                    {todo.text}
+                </span>
                 <div className="todo-meta">
                     <span className="priority-badge" style={{ background: priorityColors[todo.priority] }}>
                         {priorityLabels[todo.priority]}

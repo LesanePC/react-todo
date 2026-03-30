@@ -1,11 +1,18 @@
 /* ========================================================================== 
-  REACT TODO APP — дизайн с боковой панелью
+  REACT TODO APP — полная версия
 ========================================================================== */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 body {
@@ -15,155 +22,14 @@ body {
     color: #fff;
 }
 
-/* Главный контейнер с боковой панелью */
+/* ========== ОСНОВНОЙ КОНТЕЙНЕР ========== */
 .app {
     display: flex;
     min-height: 100vh;
     max-width: 1400px;
     margin: 0 auto;
 }
-/* ========================================================================== 
-  СВЕТЛАЯ ТЕМА
-========================================================================== */
 
-body.light-theme {
-    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
-}
-
-/* Светлая тема — боковая панель */
-body.light-theme .sidebar {
-    background: rgba(255, 255, 255, 0.9);
-    border-right-color: rgba(0, 0, 0, 0.1);
-}
-
-body.light-theme .logo-section h1 {
-    color: #1a1a2e;
-    background: none;
-    background-clip: unset;
-    -webkit-background-clip: unset;
-    color: #1a1a2e;
-}
-
-body.light-theme .logo-section p {
-    color: rgba(0, 0, 0, 0.5);
-}
-
-body.light-theme .stats-sidebar {
-    background: rgba(0, 0, 0, 0.03);
-    border-color: rgba(0, 0, 0, 0.1);
-}
-
-body.light-theme .stat-label {
-    color: rgba(0, 0, 0, 0.5);
-}
-
-body.light-theme .stat-value {
-    color: #2c6e9e;
-}
-
-body.light-theme .filter-section-title {
-    color: rgba(0, 0, 0, 0.4);
-}
-
-body.light-theme .filter-btn-vertical {
-    color: rgba(0, 0, 0, 0.7);
-}
-
-body.light-theme .filter-btn-vertical:hover {
-    background: rgba(44, 110, 158, 0.1);
-    color: #2c6e9e;
-}
-
-body.light-theme .filter-btn-vertical.active {
-    background: rgba(44, 110, 158, 0.15);
-    color: #2c6e9e;
-}
-
-body.light-theme .filter-count {
-    color: rgba(0, 0, 0, 0.4);
-}
-
-body.light-theme .theme-toggle-sidebar {
-    background: rgba(0, 0, 0, 0.05);
-    border-color: rgba(0, 0, 0, 0.2);
-    color: #1a1a2e;
-}
-
-body.light-theme .theme-toggle-sidebar:hover {
-    background: rgba(44, 110, 158, 0.1);
-    border-color: #2c6e9e;
-}
-
-/* Светлая тема — основной контент */
-body.light-theme .form-container {
-    background: rgba(255, 255, 255, 0.8);
-    border-color: rgba(0, 0, 0, 0.1);
-}
-
-body.light-theme .todo-form input[type="text"],
-body.light-theme .form-row select,
-body.light-theme .form-row input[type="date"] {
-    background: rgba(0, 0, 0, 0.03);
-    border-color: rgba(0, 0, 0, 0.2);
-    color: #1a1a2e;
-}
-
-body.light-theme .todo-form input[type="text"]::placeholder {
-    color: rgba(0, 0, 0, 0.4);
-}
-
-body.light-theme .todo-form input[type="text"]:focus {
-    border-color: #2c6e9e;
-    background: rgba(44, 110, 158, 0.05);
-}
-
-body.light-theme .form-row button {
-    background: linear-gradient(135deg, #2c6e9e, #1a4a6e);
-    color: white;
-}
-
-/* Светлая тема — карточки задач */
-body.light-theme .todo-item {
-    background: rgba(255, 255, 255, 0.8);
-    border-color: rgba(0, 0, 0, 0.08);
-}
-
-body.light-theme .todo-item:hover {
-    background: rgba(255, 255, 255, 0.95);
-    border-color: rgba(44, 110, 158, 0.3);
-}
-
-body.light-theme .todo-text {
-    color: #1a1a2e;
-}
-
-body.light-theme .todo-text.completed {
-    color: rgba(0, 0, 0, 0.4);
-}
-
-body.light-theme .date-badge {
-    background: rgba(0, 0, 0, 0.05);
-    color: rgba(0, 0, 0, 0.6);
-}
-
-body.light-theme .todo-item-actions button {
-    background: rgba(0, 0, 0, 0.03);
-    color: rgba(0, 0, 0, 0.5);
-}
-
-body.light-theme .todo-item-actions button:hover {
-    background: rgba(44, 110, 158, 0.1);
-    color: #2c6e9e;
-}
-
-body.light-theme .empty-state {
-    background: rgba(0, 0, 0, 0.02);
-    border-color: rgba(0, 0, 0, 0.1);
-}
-
-body.light-theme .empty-state p {
-    color: rgba(0, 0, 0, 0.5);
-}
 /* ========== БОКОВАЯ ПАНЕЛЬ ========== */
 .sidebar {
     width: 280px;
@@ -176,6 +42,7 @@ body.light-theme .empty-state p {
     position: sticky;
     top: 0;
     height: 100vh;
+    overflow-y: auto;
 }
 
 /* Логотип */
@@ -268,6 +135,7 @@ body.light-theme .empty-state p {
     cursor: pointer;
     transition: all 0.2s ease;
     text-align: left;
+    width: 100%;
 }
 
 .filter-btn-vertical:hover {
@@ -305,6 +173,7 @@ body.light-theme .empty-state p {
     gap: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
+    width: 100%;
 }
 
 .theme-toggle-sidebar:hover {
@@ -317,6 +186,7 @@ body.light-theme .empty-state p {
     flex: 1;
     padding: 32px 40px;
     overflow-y: auto;
+    min-height: 100vh;
 }
 
 /* Форма добавления */
@@ -350,6 +220,10 @@ body.light-theme .empty-state p {
     outline: none;
     border-color: #64c8fa;
     background: rgba(100, 200, 250, 0.05);
+}
+
+.todo-form input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.3);
 }
 
 .form-row {
@@ -517,6 +391,169 @@ body.light-theme .empty-state p {
     color: rgba(255, 255, 255, 0.5);
 }
 
+/* ========== СКРОЛЛБАР ========== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #64c8fa;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8ad4ff;
+}
+
+/* ========== СВЕТЛАЯ ТЕМА ========== */
+body.light-theme {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+}
+
+body.light-theme .sidebar {
+    background: rgba(255, 255, 255, 0.9);
+    border-right-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .logo-section h1 {
+    color: #1a1a2e;
+    background: none;
+    background-clip: unset;
+    -webkit-background-clip: unset;
+}
+
+body.light-theme .logo-section p {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+body.light-theme .stats-sidebar {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .stat-label {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+body.light-theme .stat-value {
+    color: #2c6e9e;
+}
+
+body.light-theme .filter-section-title {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+body.light-theme .filter-btn-vertical {
+    color: rgba(0, 0, 0, 0.7);
+}
+
+body.light-theme .filter-btn-vertical:hover {
+    background: rgba(44, 110, 158, 0.1);
+    color: #2c6e9e;
+}
+
+body.light-theme .filter-btn-vertical.active {
+    background: rgba(44, 110, 158, 0.15);
+    color: #2c6e9e;
+}
+
+body.light-theme .filter-count {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+body.light-theme .theme-toggle-sidebar {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #1a1a2e;
+}
+
+body.light-theme .theme-toggle-sidebar:hover {
+    background: rgba(44, 110, 158, 0.1);
+    border-color: #2c6e9e;
+}
+
+body.light-theme .form-container {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .todo-form input[type="text"],
+body.light-theme .form-row select,
+body.light-theme .form-row input[type="date"] {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #1a1a2e;
+}
+
+body.light-theme .todo-form input[type="text"]::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+body.light-theme .todo-form input[type="text"]:focus {
+    border-color: #2c6e9e;
+    background: rgba(44, 110, 158, 0.05);
+}
+
+body.light-theme .form-row button {
+    background: linear-gradient(135deg, #2c6e9e, #1a4a6e);
+    color: white;
+}
+
+body.light-theme .todo-item {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .todo-item:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(44, 110, 158, 0.3);
+}
+
+body.light-theme .todo-text {
+    color: #1a1a2e;
+}
+
+body.light-theme .todo-text.completed {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+body.light-theme .date-badge {
+    background: rgba(0, 0, 0, 0.05);
+    color: rgba(0, 0, 0, 0.6);
+}
+
+body.light-theme .todo-item-actions button {
+    background: rgba(0, 0, 0, 0.03);
+    color: rgba(0, 0, 0, 0.5);
+}
+
+body.light-theme .todo-item-actions button:hover {
+    background: rgba(44, 110, 158, 0.1);
+    color: #2c6e9e;
+}
+
+body.light-theme .empty-state {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .empty-state p {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+body.light-theme ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme ::-webkit-scrollbar-thumb {
+    background: #2c6e9e;
+}
+
 /* ========== АДАПТИВНОСТЬ ========== */
 @media (max-width: 900px) {
     .app {
@@ -605,5 +642,10 @@ body.light-theme .empty-state p {
     
     .main-content {
         padding: 20px;
+    }
+    
+    .filter-btn-vertical {
+        font-size: 0.8rem;
+        padding: 8px 12px;
     }
 }
