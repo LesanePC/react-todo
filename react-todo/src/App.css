@@ -1,0 +1,609 @@
+/* ========================================================================== 
+  REACT TODO APP — дизайн с боковой панелью
+========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0a0a2a 0%, #050510 100%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* Главный контейнер с боковой панелью */
+.app {
+    display: flex;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+/* ========================================================================== 
+  СВЕТЛАЯ ТЕМА
+========================================================================== */
+
+body.light-theme {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+}
+
+/* Светлая тема — боковая панель */
+body.light-theme .sidebar {
+    background: rgba(255, 255, 255, 0.9);
+    border-right-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .logo-section h1 {
+    color: #1a1a2e;
+    background: none;
+    background-clip: unset;
+    -webkit-background-clip: unset;
+    color: #1a1a2e;
+}
+
+body.light-theme .logo-section p {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+body.light-theme .stats-sidebar {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .stat-label {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+body.light-theme .stat-value {
+    color: #2c6e9e;
+}
+
+body.light-theme .filter-section-title {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+body.light-theme .filter-btn-vertical {
+    color: rgba(0, 0, 0, 0.7);
+}
+
+body.light-theme .filter-btn-vertical:hover {
+    background: rgba(44, 110, 158, 0.1);
+    color: #2c6e9e;
+}
+
+body.light-theme .filter-btn-vertical.active {
+    background: rgba(44, 110, 158, 0.15);
+    color: #2c6e9e;
+}
+
+body.light-theme .filter-count {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+body.light-theme .theme-toggle-sidebar {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #1a1a2e;
+}
+
+body.light-theme .theme-toggle-sidebar:hover {
+    background: rgba(44, 110, 158, 0.1);
+    border-color: #2c6e9e;
+}
+
+/* Светлая тема — основной контент */
+body.light-theme .form-container {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .todo-form input[type="text"],
+body.light-theme .form-row select,
+body.light-theme .form-row input[type="date"] {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #1a1a2e;
+}
+
+body.light-theme .todo-form input[type="text"]::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+body.light-theme .todo-form input[type="text"]:focus {
+    border-color: #2c6e9e;
+    background: rgba(44, 110, 158, 0.05);
+}
+
+body.light-theme .form-row button {
+    background: linear-gradient(135deg, #2c6e9e, #1a4a6e);
+    color: white;
+}
+
+/* Светлая тема — карточки задач */
+body.light-theme .todo-item {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .todo-item:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(44, 110, 158, 0.3);
+}
+
+body.light-theme .todo-text {
+    color: #1a1a2e;
+}
+
+body.light-theme .todo-text.completed {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+body.light-theme .date-badge {
+    background: rgba(0, 0, 0, 0.05);
+    color: rgba(0, 0, 0, 0.6);
+}
+
+body.light-theme .todo-item-actions button {
+    background: rgba(0, 0, 0, 0.03);
+    color: rgba(0, 0, 0, 0.5);
+}
+
+body.light-theme .todo-item-actions button:hover {
+    background: rgba(44, 110, 158, 0.1);
+    color: #2c6e9e;
+}
+
+body.light-theme .empty-state {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .empty-state p {
+    color: rgba(0, 0, 0, 0.5);
+}
+/* ========== БОКОВАЯ ПАНЕЛЬ ========== */
+.sidebar {
+    width: 280px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(100, 200, 250, 0.15);
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+/* Логотип */
+.logo-section {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.logo-section h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff, #64c8fa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+}
+
+.logo-section p {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Статистика в боковой панели */
+.stats-sidebar {
+    margin-bottom: 32px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    border: 1px solid rgba(100, 200, 250, 0.1);
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #64c8fa;
+    line-height: 1;
+}
+
+/* Фильтры в боковой панели */
+.filters-sidebar {
+    flex: 1;
+}
+
+.filter-section {
+    margin-bottom: 28px;
+}
+
+.filter-section-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 16px;
+}
+
+.filter-buttons-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-btn-vertical {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.filter-btn-vertical:hover {
+    background: rgba(100, 200, 250, 0.1);
+    color: #64c8fa;
+}
+
+.filter-btn-vertical.active {
+    background: rgba(100, 200, 250, 0.2);
+    color: #64c8fa;
+    border-left: 3px solid #64c8fa;
+}
+
+.filter-icon {
+    width: 28px;
+    font-size: 1.1rem;
+}
+
+.filter-count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Кнопка темы в боковой панели */
+.theme-toggle-sidebar {
+    margin-top: auto;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(100, 200, 250, 0.2);
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle-sidebar:hover {
+    background: rgba(100, 200, 250, 0.1);
+    border-color: #64c8fa;
+}
+
+/* ========== ОСНОВНОЙ КОНТЕНТ ========== */
+.main-content {
+    flex: 1;
+    padding: 32px 40px;
+    overflow-y: auto;
+}
+
+/* Форма добавления */
+.form-container {
+    margin-bottom: 32px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 24px;
+    padding: 20px;
+    border: 1px solid rgba(100, 200, 250, 0.1);
+}
+
+.todo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.todo-form input[type="text"] {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid rgba(100, 200, 250, 0.2);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.todo-form input[type="text"]:focus {
+    outline: none;
+    border-color: #64c8fa;
+    background: rgba(100, 200, 250, 0.05);
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.form-row select,
+.form-row input[type="date"] {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(100, 200, 250, 0.2);
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.form-row button {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #64c8fa, #2c6e9e);
+    border: none;
+    border-radius: 40px;
+    color: #0a0a2a;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-row button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100, 200, 250, 0.3);
+}
+
+/* Сетка задач */
+.todo-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+}
+
+/* Карточка задачи */
+.todo-item {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all 0.25s ease;
+    border: 1px solid rgba(100, 200, 250, 0.08);
+    border-left-width: 4px;
+}
+
+.todo-item:hover {
+    transform: translateY(-2px);
+    background: rgba(100, 200, 250, 0.06);
+    border-color: rgba(100, 200, 250, 0.25);
+}
+
+.todo-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: #64c8fa;
+    flex-shrink: 0;
+}
+
+.todo-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.todo-text {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #fff;
+    word-break: break-word;
+}
+
+.todo-text.completed {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.todo-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.priority-badge {
+    font-size: 0.7rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    color: #0a0a2a;
+}
+
+.date-badge {
+    font-size: 0.7rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.todo-item-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.todo-item-actions button {
+    background: rgba(255, 255, 255, 0.04);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.todo-item-actions button:hover {
+    background: rgba(100, 200, 250, 0.2);
+    color: #64c8fa;
+}
+
+/* Режим редактирования */
+.todo-item.editing {
+    background: rgba(100, 200, 250, 0.12);
+    border-color: #64c8fa;
+}
+
+.todo-item.editing input {
+    flex: 1;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid #64c8fa;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+/* Пустое состояние */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 32px;
+    border: 1px dashed rgba(100, 200, 250, 0.2);
+}
+
+.empty-state p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+@media (max-width: 900px) {
+    .app {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid rgba(100, 200, 250, 0.15);
+        padding: 20px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .logo-section {
+        margin-bottom: 0;
+        text-align: left;
+        flex: 1;
+    }
+    
+    .stats-sidebar {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 0;
+        padding: 12px 20px;
+    }
+    
+    .stat-item {
+        flex-direction: column;
+        gap: 4px;
+        border-bottom: none;
+        text-align: center;
+    }
+    
+    .filters-sidebar {
+        display: flex;
+        gap: 24px;
+        flex: 2;
+    }
+    
+    .filter-section {
+        margin-bottom: 0;
+        flex: 1;
+    }
+    
+    .filter-buttons-vertical {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .theme-toggle-sidebar {
+        margin-top: 0;
+        width: auto;
+        padding: 8px 20px;
+    }
+    
+    .main-content {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        flex-direction: column;
+    }
+    
+    .stats-sidebar {
+        justify-content: space-between;
+    }
+    
+    .filters-sidebar {
+        flex-direction: column;
+    }
+    
+    .todo-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .main-content {
+        padding: 20px;
+    }
+}
