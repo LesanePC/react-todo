@@ -13,6 +13,7 @@ function App() {
     });
     const [filter, setFilter] = useState<FilterType>('all');
     const [dateFilter, setDateFilter] = useState<DateFilter>('all');
+    const [sortBy, setSortBy] = useState<'date' | 'priority' | 'name'>('date');
     
     // Тема с сохранением в localStorage
     const [isLightTheme, setIsLightTheme] = useState(() => {
@@ -27,6 +28,26 @@ function App() {
     useEffect(() => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
     }, [todos]);
+
+    // Функция сортировки
+    const getSortedTodos = (todosToSort: Todo[]) => {
+    return [...todosToSort].sort((a, b) => {
+        switch (sortBy) {
+            case 'date':
+                
+                const dateA = a.dueDate ? new Date(a.dueDate).getTime() : 0;
+                const dateB = b.dueDate ? new Date(b.dueDate).getTime() : 0;
+                return dateA - dateB;
+            case 'priority':
+                const priorityOrder = { high: 0, medium: 1, low: 2 };
+                return priorityOrder[a.priority] - priorityOrder[b.priority];
+            case 'name':
+                return a.text.localeCompare(b.text);
+            default:
+                return 0;
+        }
+    });
+};
 
     const addTodo = (text: string, priority: Priority, dueDate: Date | null) => {
         const newTodo: Todo = {
@@ -92,6 +113,8 @@ function App() {
     const filteredTodos = todos
         .filter(filterByStatus)
         .filter(filterByDate);
+    
+    const sortedTodos = getSortedTodos(filteredTodos);
 
     const totalCount = todos.length;
     const activeCount = todos.filter(t => !t.completed).length;
@@ -197,6 +220,34 @@ function App() {
                             </button>
                         </div>
                     </div>
+                    
+                    {/* НОВЫЙ БЛОК СОРТИРОВКИ */}
+                    <div className="filter-section">
+                        <div className="filter-section-title">Сортировка</div>
+                        <div className="filter-buttons-vertical">
+                            <button 
+                                className={`filter-btn-vertical ${sortBy === 'date' ? 'active' : ''}`}
+                                onClick={() => setSortBy('date')}
+                            >
+                                <span className="filter-icon">📅</span>
+                                <span>По дате</span>
+                            </button>
+                            <button 
+                                className={`filter-btn-vertical ${sortBy === 'priority' ? 'active' : ''}`}
+                                onClick={() => setSortBy('priority')}
+                            >
+                                <span className="filter-icon">⚡</span>
+                                <span>По приоритету</span>
+                            </button>
+                            <button 
+                                className={`filter-btn-vertical ${sortBy === 'name' ? 'active' : ''}`}
+                                onClick={() => setSortBy('name')}
+                            >
+                                <span className="filter-icon">🔤</span>
+                                <span>По названию</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
                 
                 <button className="theme-toggle-sidebar" onClick={toggleTheme}>
@@ -212,7 +263,7 @@ function App() {
                 </div>
                 
                 <TodoList
-                    todos={filteredTodos}
+                    todos={sortedTodos}
                     onToggle={toggleTodo}
                     onDelete={deleteTodo}
                     onEdit={editTodo}

@@ -1,73 +1,126 @@
-# React + TypeScript + Vite
+# 📝 Task Manager — React Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Современное приложение для управления задачами с приоритетами, фильтрацией по дате, сортировкой и сохранением в localStorage. Создано в рамках портфолио для демонстрации навыков React, TypeScript и современного дизайна.
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?logo=typescript)
+![Vite](https://img.shields.io/badge/Vite-6.0-purple?logo=vite)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Демо
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**[Посмотреть приложение](https://lesanepc.github.io/react-todo)**
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## ✨ Особенности
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 📋 Управление задачами
+- ✅ Добавление, редактирование, удаление задач
+- 🏷️ **Приоритеты**: низкий, средний, высокий (с цветовой индикацией)
+- 📅 **Даты выполнения**: планирование с визуальными метками
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 🔍 Фильтрация и сортировка
+- **По статусу**: все / активные / выполненные
+- **По дате**: все даты / сегодня / завтра / эта неделя
+- **Сортировка**: по дате / по приоритету / по названию
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 💾 Сохранение
+- 📦 Автосохранение в localStorage
+- 🌓 Светлая / тёмная тема с сохранением выбора
+- 🔄 Данные не теряются после перезагрузки
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 🎨 Дизайн
+- 📱 Полностью адаптивный дизайн
+- 🖥️ Боковая панель с фильтрами и статистикой
+- ✨ Плавные анимации и современный UI
+- 🎨 Кастомный скроллбар
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🛠 Технологии
+
+| Технология | Назначение |
+|------------|------------|
+| **React 19** | Библиотека для UI |
+| **TypeScript** | Типизация кода |
+| **Vite** | Сборка проекта |
+| **CSS Modules** | Стилизация (с адаптивом) |
+| **localStorage** | Хранение данных |
+
+---
+
+### 📁 Структура проекта
+src/
+├── components/
+│ ├── TodoForm.tsx # Форма добавления задачи
+│ ├── TodoList.tsx # Список задач
+│ ├── TodoItem.tsx # Карточка задачи
+│ └── TodoFilters.tsx # Фильтры (статус, дата)
+├── types/
+│ └── todo.ts # TypeScript типы
+├── App.tsx # Главный компонент
+├── App.css # Стили
+└── main.tsx # Точка входа
+
+---
+
+### 🚀 Запуск локально
+
+```bash```
+
+# Клонировать репозиторий
+git clone https://github.com/LesanePC/react-todo.git
+
+# Перейти в папку проекта
+cd react-todo
+
+# Установить зависимости
+npm install
+
+# Запустить dev-сервер
+npm run dev
+
+# Открыть в браузере
+http://localhost:5173
+
+### 📦 Сборка и деплой
+
+bash
+# Собрать проект
+npm run build
+
+# Деплой на GitHub Pages
+npm run deploy
+
+После деплоя приложение доступно по адресу:
+https://lesanepc.github.io/react-todo
+
+### 🎯 Что показано в проекте
+
+Навык	Как продемонстрирован
+React Hooks	useState, useEffect
+TypeScript	Полная типизация компонентов и пропсов
+Работа с формами	Обработка ввода, валидация
+Условный рендеринг	Фильтрация задач, режим редактирования
+localStorage	Сохранение и загрузка данных
+Сортировка	По дате, приоритету, названию
+Адаптивный дизайн	Flexbox, Grid, медиазапросы
+Тёмная/светлая тема	CSS-переменные, динамическое переключение
+
+### 🔮 Планы по улучшению
+
+Поиск по задачам
+Кнопка "Очистить выполненные"
+Прогресс-бар выполнения задач
+Категории / теги (работа, личное, учеба)
+Экспорт / импорт задач (JSON)
+Drag & Drop для изменения порядка
+PWA (установка на телефон)
+
+### 🤝 Связаться со мной
+
+Портфолио: lesanepc.github.io/Portfolio-FD
+GitHub: LesanePC
+Telegram: @eugene_1312
